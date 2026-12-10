@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search and filter open datasets shared by the Data Journal community.">
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/data-journal-favicon.svg">
+    <title>Explore datasets — Data Journal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/datasets.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dataset-cards.js" defer></script>
+    <script src="../js/explore.js" defer></script>
+</head>
+<body data-page="explore">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- HEADER SECTION -->
+    <header class="site-header"><div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Data Journal home"><img class="brand-logo" src="../assets/images/Data-Journal-Logo.png" alt="Data Journal"></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation"><a class="nav-link" href="../index.html">Home</a><a class="nav-link is-active" aria-current="page" href="explore.html">Explore</a><a class="nav-link" href="about.html">About Us</a><a class="button button-small" href="upload.html">Upload Dataset <span aria-hidden="true">↗</span></a></nav>
+    </div></header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="page-main" tabindex="-1">
+        <section class="page-intro explore-intro container"><div><p class="eyebrow"><span class="eyebrow-rule"></span> Explore datasets</p><h1 id="collection-heading">Explore Our Dataset Collection</h1><p class="page-lede">Browse datasets across research domains, find what you need, and start building your next project.</p></div></section>
+
+        <section class="explore-content container" aria-labelledby="collection-heading">
+            <p class="result-count" id="result-count" aria-live="polite" tabindex="-1">Loading datasets…</p>
+            <p class="catalog-storage-status" id="catalog-storage-status" role="status" aria-live="polite" hidden></p>
+            <h2 class="sr-only">Datasets</h2>
+            <form class="filter-panel" id="dataset-filters" role="search">
+                <label class="search-field"><span class="sr-only">Search datasets</span><span class="search-icon" aria-hidden="true">⌕</span><input id="dataset-search" type="search" placeholder="Search datasets, topics, or keywords" autocomplete="off"><kbd>Ctrl K</kbd></label>
+                <label class="filter-field"><span>Category</span><select id="category-filter"><option value="all">All categories</option><option>AI</option><option>Bioinformatics</option><option>NLP</option><option>Computer Vision</option><option>Finance</option><option>Others</option></select></label>
+                <label class="filter-field"><span>File format</span><select id="format-filter"><option value="all">All formats</option><option>CSV</option><option>JSON</option><option>Parquet</option><option>ZIP</option></select></label>
+                <label class="filter-field"><span>Sort by</span><select id="sort-filter"><option value="recent">Recently added</option><option value="popular">Most downloaded</option><option value="name">Name A–Z</option></select></label>
+            </form>
+            <div class="category-chips" role="group" aria-label="Quick category filters">
+                <button class="category-chip is-selected" type="button" data-category="all" aria-pressed="true">All datasets</button><button class="category-chip" type="button" data-category="AI" aria-pressed="false">AI</button><button class="category-chip" type="button" data-category="Bioinformatics" aria-pressed="false">Bioinformatics</button><button class="category-chip" type="button" data-category="NLP" aria-pressed="false">NLP</button><button class="category-chip" type="button" data-category="Computer Vision" aria-pressed="false">Computer Vision</button><button class="category-chip" type="button" data-category="Finance" aria-pressed="false">Finance</button><button class="category-chip" type="button" data-category="Others" aria-pressed="false">Others</button>
+            </div>
+            <div class="dataset-grid explore-grid" id="dataset-grid" aria-live="polite"></div>
+            <nav class="pagination" id="pagination" aria-label="Dataset pages"></nav>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer"><div class="container footer-main">
+        <div class="footer-brand-block"><a class="brand" href="../index.html"><img class="brand-logo" src="../assets/images/Data-Journal-Logo.png" alt="Data Journal"></a><p>Good data moves good ideas forward.</p></div>
+        <div class="footer-links"><div><p class="footer-label">Explore</p><a href="explore.html">Dataset collection</a><a href="upload.html">Upload a dataset</a></div><div><p class="footer-label">About</p><a href="about.html">Our story</a><a href="about.html#team">The team</a></div></div>
+        <div class="footer-social"><p class="footer-label">Follow the journal</p><div class="social-icons"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="../assets/icons/instagram.svg" alt="" aria-hidden="true"></a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="../assets/icons/github.svg" alt="" aria-hidden="true"></a></div></div>
+    </div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> Data Journal</span><span>Made for curious minds, everywhere.</span><a href="upload.html">Share your work <span aria-hidden="true">↗</span></a></div></footer>
+    <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

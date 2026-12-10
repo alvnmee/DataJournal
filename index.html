@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover, share, and build with thoughtful open datasets on Data Journal.">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/data-journal-favicon.svg">
+    <title>Data Journal — Good data moves ideas forward</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/datasets.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/dataset-cards.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- HEADER SECTION -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Data Journal home">
+                <img class="brand-logo" src="assets/images/Data-Journal-Logo.png" alt="Data Journal">
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+                <span></span><span></span>
+            </button>
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+                <a class="nav-link is-active" aria-current="page" href="index.html">Home</a>
+                <a class="nav-link" href="pages/explore.html">Explore</a>
+                <a class="nav-link" href="pages/about.html">About Us</a>
+                <a class="button button-small" href="pages/upload.html">Upload Dataset <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" tabindex="-1">
+        <!-- Hero section -->
+        <section class="hero-section container">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-rule"></span> Data worth discovering</p>
+                <h1>Good data should <span>move ideas</span> forward.</h1>
+                <p class="hero-description">Find thoughtful datasets, share work you trust, and give the next good question a place to begin.</p>
+                <div class="hero-actions">
+                    <a class="button" href="pages/explore.html">Explore datasets <span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="pages/upload.html">Share your data</a>
+                </div>
+                <div class="hero-note"><span class="note-mark" aria-hidden="true">✳</span> Open knowledge, made easier to find.</div>
+            </div>
+
+            <!-- Daily Signal visual -->
+            <div class="hero-visual" aria-label="A snapshot of activity in the Data Journal community">
+                <div class="signal-card">
+                    <div class="signal-card-top">
+                        <div>
+                            <p class="card-kicker">DAILY SIGNAL</p>
+                            <p class="signal-number"><span>68%</span></p>
+                        </div>
+                        <span class="signal-trend">◉</span>
+                    </div>
+                    <p class="signal-caption">of new datasets this month focus on cities and climate.</p>
+                    <div class="signal-chart" role="img" aria-label="Bar chart showing dataset contributions rising across seven weeks, from 18 to 56 datasets">
+                        <div class="chart-labels"><span>WEEKLY CONTRIBUTIONS</span><span>JUL — TODAY</span></div>
+                        <div class="bar-chart" aria-hidden="true">
+                            <span class="bar-one"></span><span class="bar-two"></span><span class="bar-three"></span><span class="bar-four"></span><span class="bar-five"></span><span class="bar-six"></span><span class="bar-seven"></span>
+                        </div>
+                        <div class="chart-axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span></div>
+                    </div>
+                    <div class="signal-foot"><span>Community activity</span><span>Updated today</span></div>
+                </div>
+                <aside class="pulse-card">
+                    <span class="pulse-spark" aria-hidden="true">✳</span>
+                    <div><p class="card-kicker">COMMUNITY PULSE</p><p><strong>+284</strong></p><span>contributors this week</span></div>
+                    <a href="pages/about.html" aria-label="Learn about our community">↗</a>
+                </aside>
+                <span class="visual-orbit orbit-one" aria-hidden="true"></span>
+                <span class="visual-orbit orbit-two" aria-hidden="true"></span>
+            </div>
+        </section>
+
+        <!-- Platform statistics -->
+        <section class="stats-band" aria-label="Data Journal in numbers">
+            <div class="container stats-grid">
+                <div class="stat-item"><strong>1,280<span>+</span></strong><span>Open datasets</span></div>
+                <div class="stat-item"><strong>48</strong><span>Countries</span></div>
+                <div class="stat-item"><strong>3.4<span>k</span></strong><span>Contributors</span></div>
+            </div>
+        </section>
+
+        <!-- Featured datasets and top contributors -->
+        <section class="home-community container">
+            <div class="home-featured-area">
+                <div class="home-section-heading"><div><h2>Featured Datasets</h2><p class="section-recency">Recently added to the collection</p></div><a class="text-link" href="pages/explore.html">View all <span aria-hidden="true">→</span></a></div>
+                <div class="dataset-grid featured-grid" id="featured-datasets" aria-live="polite"></div>
+            </div>
+            <div class="home-contributor-area">
+                <div class="home-section-heading"><h2>Top Contributors</h2><a class="text-link" href="pages/about.html" aria-label="Meet the Data Journal team">View more <span aria-hidden="true">→</span></a></div>
+                <ol class="contributor-list">
+                    <li><span class="contributor-rank rank-gold">1</span><span class="avatar avatar-yellow" aria-hidden="true">AC</span><span class="contributor-name"><strong>Alec Carter</strong></span><span class="contributor-count"><strong>129 <small>datasets</small></strong></span></li>
+                    <li><span class="contributor-rank">2</span><span class="avatar avatar-lilac" aria-hidden="true">MP</span><span class="contributor-name"><strong>Maya Pratama</strong></span><span class="contributor-count"><strong>104 <small>datasets</small></strong></span></li>
+                    <li><span class="contributor-rank">3</span><span class="avatar avatar-rose" aria-hidden="true">DC</span><span class="contributor-name"><strong>Daniel Chen</strong></span><span class="contributor-count"><strong>87 <small>datasets</small></strong></span></li>
+                    <li><span class="contributor-rank">4</span><span class="avatar avatar-mint" aria-hidden="true">RW</span><span class="contributor-name"><strong>Rani Wijaya</strong></span><span class="contributor-count"><strong>72 <small>datasets</small></strong></span></li>
+                    <li><span class="contributor-rank">5</span><span class="avatar avatar-lilac" aria-hidden="true">KH</span><span class="contributor-name"><strong>Kevin Hartono</strong></span><span class="contributor-count"><strong>65 <small>datasets</small></strong></span></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Closing call to action -->
+        <section class="closing-cta container">
+            <div><p class="eyebrow">Make the next step easier</p><h2>Have data worth sharing?</h2><p>Help another researcher find their starting point.</p></div>
+            <a class="button button-light" href="pages/upload.html">Upload a dataset <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand-block"><a class="brand" href="index.html"><img class="brand-logo" src="assets/images/Data-Journal-Logo.png" alt="Data Journal"></a><p>Good data moves good ideas forward.</p></div>
+            <div class="footer-links"><div><p class="footer-label">Explore</p><a href="pages/explore.html">Dataset collection</a><a href="pages/upload.html">Upload a dataset</a></div><div><p class="footer-label">About</p><a href="pages/about.html">Our story</a><a href="pages/about.html#team">The team</a></div></div>
+            <div class="footer-social"><p class="footer-label">Follow the journal</p><div class="social-icons"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" aria-hidden="true"></a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="assets/icons/github.svg" alt="" aria-hidden="true"></a></div></div>
+        </div>
+        <div class="container footer-bottom"><span>© <span data-current-year>2026</span> Data Journal</span><span>Made for curious minds, everywhere.</span><a href="pages/upload.html">Share your work <span aria-hidden="true">↗</span></a></div>
+    </footer>
+    <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

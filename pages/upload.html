@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Submit a dataset for the Data Journal community to discover and use.">
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/data-journal-favicon.svg">
+    <title>Upload a dataset — Data Journal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/datasets.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/upload.js" defer></script>
+</head>
+<body data-page="upload">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <!-- HEADER SECTION -->
+    <header class="site-header"><div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Data Journal home"><img class="brand-logo" src="../assets/images/Data-Journal-Logo.png" alt="Data Journal"></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation"><a class="nav-link" href="../index.html">Home</a><a class="nav-link" href="explore.html">Explore</a><a class="nav-link" href="about.html">About Us</a><a class="button button-small is-current" aria-current="page" href="upload.html">Upload Dataset <span aria-hidden="true">↗</span></a></nav>
+    </div></header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="page-main" tabindex="-1">
+        <section class="upload-layout container" aria-label="Dataset submission">
+            <aside class="upload-aside"><p class="eyebrow"><span class="eyebrow-rule"></span> Contribute to the community</p><h1>Upload Your<br><span>Dataset</span></h1><p class="upload-description">Share your dataset with the world and help others build, learn, and innovate.</p><img class="upload-illustration" src="../assets/images/upload-illustration.png" alt="Purple folder holding CSV, JSON, and ZIP files beneath an upload arrow"></aside>
+
+            <form class="submission-form" id="dataset-upload-form" novalidate>
+                <div class="form-heading"><div><p class="eyebrow">Dataset submission</p><h2>Dataset Information</h2></div><span class="required-note"><span aria-hidden="true">*</span> Required fields</span></div>
+                <div class="form-error-summary" id="form-error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" hidden><h3 id="error-summary-title">Please check the following</h3><ul></ul></div>
+                <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+                <div class="form-grid">
+                    <div class="form-field"><label for="submitter-email">Email address <span aria-hidden="true">*</span></label><input id="submitter-email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" aria-describedby="email-help email-error" required><small class="field-help" id="email-help">We’ll contact you if we need more context.</small><small class="field-error" id="email-error"></small></div>
+                    <div class="form-field"><label for="dataset-name">Dataset name <span aria-hidden="true">*</span></label><input id="dataset-name" name="datasetName" type="text" maxlength="90" placeholder="e.g. Urban Tree Canopy Survey" aria-describedby="name-help name-error" required><small class="field-help" id="name-help">Use a descriptive name under 90 characters.</small><small class="field-error" id="name-error"></small></div>
+                    <div class="form-field"><label for="dataset-category">Category <span aria-hidden="true">*</span></label><select id="dataset-category" name="category" aria-describedby="category-error" required><option value="">Choose a category</option><option>AI</option><option>Bioinformatics</option><option>NLP</option><option>Computer Vision</option><option>Finance</option><option>Others</option></select><small class="field-error" id="category-error"></small></div>
+                    <div class="form-field"><label for="dataset-license">License <span aria-hidden="true">*</span></label><select id="dataset-license" name="license" aria-describedby="license-help license-error" required><option value="">Choose a license</option><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC0 1.0</option><option>MIT</option><option>Other — described in dataset</option></select><small class="field-help" id="license-help">Only share data you have permission to distribute.</small><small class="field-error" id="license-error"></small></div>
+                    <div class="form-field form-span-2"><label for="dataset-description">Dataset description <span aria-hidden="true">*</span></label><textarea id="dataset-description" name="description" rows="5" maxlength="1200" placeholder="What does this dataset contain? How was it collected, and what might someone use it for?" aria-describedby="description-help description-error" required></textarea><div class="field-meta"><small class="field-help" id="description-help">At least 40 characters. Include provenance or collection notes if you can.</small><small id="description-count">0 / 1200</small></div><small class="field-error" id="description-error"></small></div>
+                    <div class="form-field"><label for="dataset-file">Dataset file <span aria-hidden="true">*</span></label><label class="file-dropzone" for="dataset-file"><span class="upload-glyph" aria-hidden="true">↑</span><span><strong>Choose a file to upload</strong><small>CSV, JSON, XLSX, Parquet, or ZIP · Up to 25 MB</small><span class="file-name" id="selected-file-name">No file selected</span></span><input id="dataset-file" name="datasetFile" type="file" accept=".csv,.json,.xlsx,.parquet,.zip,application/json,text/csv,application/zip" aria-describedby="file-help file-error" required></label><small class="field-help" id="file-help">Your file is checked before submission.</small><small class="field-error" id="file-error"></small></div>
+                    <fieldset class="form-field visibility-field" aria-describedby="visibility-error"><legend>Visibility <span aria-hidden="true">*</span></legend><div class="visibility-options"><label class="radio-card"><input id="public-visibility" type="radio" name="visibility" value="Public" required><span class="radio-indicator"></span><span><strong>Public</strong><small>Listed in the public dataset collection.</small></span></label><label class="radio-card"><input id="private-visibility" type="radio" name="visibility" value="Private"><span class="radio-indicator"></span><span><strong>Private</strong><small>Hidden from the public collection.</small></span></label></div><small class="field-error" id="visibility-error"></small></fieldset>
+                    <fieldset class="form-field form-span-2 agreement-field"><legend>Before you submit</legend><label class="checkbox-row"><span>I agree to the Data Journal terms and policy.</span><input id="terms-agreement" name="termsAgreement" type="checkbox" aria-describedby="terms-error"><span class="checkbox-indicator"></span></label><small class="field-error" id="terms-error"></small><label class="checkbox-row"><span>I confirm that this license is valid and that I’m allowed to share this data.</span><input id="license-confirmation" name="licenseConfirmation" type="checkbox" aria-describedby="confirmation-error"><span class="checkbox-indicator"></span></label><small class="field-error" id="confirmation-error"></small></fieldset>
+                </div>
+                <div class="form-actions"><button class="button button-secondary" type="reset">Cancel</button><button class="button" type="submit">Upload dataset <span aria-hidden="true">↗</span></button></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer"><div class="container footer-main">
+        <div class="footer-brand-block"><a class="brand" href="../index.html"><img class="brand-logo" src="../assets/images/Data-Journal-Logo.png" alt="Data Journal"></a><p>Good data moves good ideas forward.</p></div>
+        <div class="footer-links"><div><p class="footer-label">Explore</p><a href="explore.html">Dataset collection</a><a href="upload.html">Upload a dataset</a></div><div><p class="footer-label">About</p><a href="about.html">Our story</a><a href="about.html#team">The team</a></div></div>
+        <div class="footer-social"><p class="footer-label">Follow the journal</p><div class="social-icons"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="../assets/icons/instagram.svg" alt="" aria-hidden="true"></a><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="../assets/icons/github.svg" alt="" aria-hidden="true"></a></div></div>
+    </div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> Data Journal</span><span>Made for curious minds, everywhere.</span><a href="explore.html">Explore datasets <span aria-hidden="true">↗</span></a></div></footer>
+    <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
